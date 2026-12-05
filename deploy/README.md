@@ -198,8 +198,13 @@ effectively permanent.
       is 43 MB. Revisit under load rather than simply lowering the number.
 - [x] Delete the personal push token `tragni-push-local`: Actions publishes the
       images now, so it is no longer needed — done 2026-10-02.
-- [ ] The server's read token expires 28 Dec 2026 and has to be renewed, or the
-      next deployment fails at `docker compose pull`.
+- [x] Renew the server's read token before 28 Dec 2026 — done 2026-12-05 (#63).
+- [ ] The server's read token `tragni-pull-server-2027` (classic, `read:packages`
+  only) expires **30 Jun 2027**. Renew it by mid-June, or the next deployment
+  fails at `docker compose pull`. Procedure: create the new token; on the
+  server `sudo -iu deploy`, `docker login ghcr.io -u Trafunky`, then
+  `docker compose pull` in `/opt/tragni`; delete the old token on GitHub;
+  pull again — it only succeeds if the new token is the one in use.
 - [ ] Old image tags accumulate in GHCR. Decide a retention policy before it
       becomes a cleanup task. A restore runs the version recorded in
       `/opt/tragni/.env`, so that image has to survive the policy.
